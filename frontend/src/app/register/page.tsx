@@ -38,8 +38,8 @@ export default function RegisterPage() {
     if (success) {
       setSuccessMsg('Hisob va shaxsiy Workspace yaratildi! Yo‘naltirilmoqda...');
       setTimeout(() => {
-        router.push('/');
-      }, 1200);
+        router.push('/dashboard');
+      }, 800);
     }
   };
 

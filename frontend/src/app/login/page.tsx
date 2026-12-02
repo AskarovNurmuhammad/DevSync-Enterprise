@@ -23,8 +23,8 @@ export default function LoginPage() {
     if (success) {
       setSuccessMsg('Muvaffaqiyatli kirildi! Yo‘naltirilmoqda...');
       setTimeout(() => {
-        router.push('/');
-      }, 1000);
+        router.push('/dashboard');
+      }, 800);
     }
   };
 

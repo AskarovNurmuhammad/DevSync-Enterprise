@@ -77,7 +77,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       });
       return true;
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Tizimga kirishda xatolik yuz berdi';
+      const message = !err.response
+        ? 'Backend serverga ulanib bo‘lmadi. Server ishga tushirilganini yoki API manzilini tekshiring.'
+        : err.response?.data?.message || 'Tizimga kirishda xatolik yuz berdi';
       set({
         error: Array.isArray(message) ? message.join(', ') : message,
         isLoading: false,
@@ -110,7 +112,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       });
       return true;
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Ro‘yxatdan o‘tishda xatolik yuz berdi';
+      const message = !err.response
+        ? 'Backend serverga ulanib bo‘lmadi. Server ishga tushirilganini yoki API manzilini tekshiring.'
+        : err.response?.data?.message || 'Ro‘yxatdan o‘tishda xatolik yuz berdi';
       set({
         error: Array.isArray(message) ? message.join(', ') : message,
         isLoading: false,
